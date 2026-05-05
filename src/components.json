@@ -13,8 +13,8 @@
   "iconLibrary": "lucide",
   "aliases": {
     "components": "@/components",
-    "utils": "@unified-workflow-hub/ui/lib/utils",
-    "ui": "@unified-workflow-hub/ui/components",
+    "utils": "@unified-workflow-hub-small-scale/ui/lib/utils",
+    "ui": "@unified-workflow-hub-small-scale/ui/components",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },

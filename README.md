@@ -1,4 +1,4 @@
-# unified-workflow-hub
+# unified-workflow-hub-small-scale
 
 This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, Self, TRPC, and more.
 
@@ -63,7 +63,7 @@ npx shadcn@latest add accordion dialog popover sheet table -c src/ui
 Import shared components like this:
 
 ```tsx
-import { Button } from "@unified-workflow-hub/ui/components/button";
+import { Button } from "@unified-workflow-hub-small-scale/ui/components/button";
 ```
 
 ### Add app-specific blocks
@@ -77,7 +77,7 @@ If you want to add app-specific blocks instead of shared primitives, run the sha
 ## Project Structure
 
 ```
-unified-workflow-hub/
+unified-workflow-hub-small-scale/
 └── src/
     ├── web/         # Fullstack application (React + TanStack Start)
     ├── ui/          # Shared shadcn/ui components and styles
