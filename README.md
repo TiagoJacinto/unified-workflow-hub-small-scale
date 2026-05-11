@@ -1,99 +1,147 @@
 # unified-workflow-hub-small-scale
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, Self, TRPC, and more.
+A lightweight internal workflow system that allows organizations to create, approve, assign, and track work requests across multiple tools. Integrates with Slack, Jira, Google Docs, and Okta.
 
-## Features
+## Tech Stack
 
-- **TypeScript** - For type safety and improved developer experience
-- **TanStack Start** - SSR framework with TanStack Router
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
+- **React 19** + **Vite** - UI framework and build tool
+- **TanStack Router** - Type-safe routing with SSR support
+- **TanStack Query** - Server state management
 - **tRPC** - End-to-end type-safe APIs
-- **Drizzle** - TypeScript-first ORM
+- **Better Auth** - Authentication framework
+- **Drizzle ORM** - TypeScript-first database ORM
 - **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Biome** - Linting and formatting
-- **Turborepo** - Optimized monorepo build system
-
-## Getting Started
-
-First, install the dependencies:
-
-```bash
-bun install
-```
-
-## Database Setup
-
-This project uses PostgreSQL with Drizzle ORM.
-
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `src/web/.env` file with your PostgreSQL connection details.
-
-3. Apply the schema to your database:
-
-```bash
-bun run db:push
-```
-
-Then, run the development server:
-
-```bash
-bun run dev
-```
-
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the fullstack application.
-
-## UI Customization
-
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
-
-- Change design tokens and global styles in `src/ui/styles/globals.css`
-- Update shared primitives in `src/ui/components/*`
-- Adjust shadcn aliases or style config in `src/ui/components.json` and `src/web/components.json`
-
-### Add more shared components
-
-Run this from the project root to add more primitives to the shared UI package:
-
-```bash
-npx shadcn@latest add accordion dialog popover sheet table -c src/ui
-```
-
-Import shared components like this:
-
-```tsx
-import { Button } from "@unified-workflow-hub-small-scale/ui/components/button";
-```
-
-### Add app-specific blocks
-
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `src/web`.
-
-## Git Hooks and Formatting
-
-- Format and lint fix: `bun run check`
+- **Tailwind CSS v4** - Utility-first CSS
+- **shadcn/ui** - UI component primitives
+- **Zod** - Schema validation
+- **Sentry** - Error tracking and monitoring
+- **Prometheus** - Metrics collection
+- **Ultracite** - Linting and formatting
+- **Vitest** - Testing framework
 
 ## Project Structure
 
 ```
 unified-workflow-hub-small-scale/
 └── src/
-    ├── web/         # Fullstack application (React + TanStack Start)
-    ├── ui/          # Shared shadcn/ui components and styles
-    ├── api/         # API layer / business logic
-    ├── auth/        # Authentication configuration & logic
-    └── db/          # Database schema & queries
+    ├── auth/           # Better Auth configuration
+    ├── components/     # UI components (shadcn + custom)
+    │   └── ui/         # shadcn/ui primitives
+    ├── db/             # Drizzle schema and database client
+    ├── env/            # Environment variable schemas
+    ├── hooks/          # Custom React hooks
+    ├── lib/            # Utilities (auth client, UI utils)
+    ├── observability/  # Monitoring interfaces (Sentry, Prometheus, Logger)
+    ├── routes/         # TanStack Router route components
+    │   ├── api/        # API route handlers (trpc, auth)
+    │   ├── __root.tsx  # Root layout
+    │   ├── dashboard.tsx
+    │   ├── index.tsx   # Landing page
+    │   └── login.tsx
+    ├── styles/         # Global CSS styles
+    ├── functions/      # Server-side logic
+    ├── middleware/     # Express middleware (auth)
+    └── router.ts      # tRPC router definition
+```
+
+## Features
+
+- **Request Management** - Create, view, and manage work requests (HR, IT, General types)
+- **Workflow State Machine** - Deterministic request lifecycle (Created → Approved → In Progress → Completed, with Rejected branch)
+- **Authentication** - Okta SSO via Better Auth
+- **Integrations** - Slack notifications, Jira sync, Google Docs generation
+- **Observability** - Sentry error tracking, Prometheus metrics, file-based logging
+- **Type Safety** - Full-stack TypeScript with tRPC and Zod validation
+
+## Getting Started
+
+### 1. Install dependencies
+
+```bash
+bun install
+```
+
+### 2. Configure environment
+
+Copy `.env.example` to `.env` and configure your database and integration settings:
+
+```bash
+cp .env.example .env
+```
+
+### 3. Start the database
+
+```bash
+bun run db:start
+```
+
+### 4. Push database schema
+
+```bash
+bun run db:push
+```
+
+### 5. Run development server
+
+```bash
+bun run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the application.
+
+## Database Commands
+
+```bash
+bun run db:push       # Push schema changes to database
+bun run db:generate    # Generate Drizzle client
+bun run db:migrate     # Run migrations
+bun run db:studio      # Open Drizzle Studio UI
+bun run db:start       # Start PostgreSQL via Docker
+bun run db:stop        # Stop PostgreSQL container
+bun run db:down        # Remove PostgreSQL container
+bun run db:watch       # Watch mode for Docker
+```
+
+## Code Quality
+
+```bash
+bun run check          # Run Ultracite (linting + formatting check)
+bun run fix            # Auto-fix linting and formatting issues
+bun run check-types    # TypeScript type checking
+```
+
+## Testing
+
+```bash
+bun test               # Run Vitest tests
 ```
 
 ## Available Scripts
 
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run db:push`: Push schema changes to database
-- `bun run db:generate`: Generate database client/types
-- `bun run db:migrate`: Run database migrations
-- `bun run db:studio`: Open database studio UI
-- `bun run check`: Run Biome formatting and linting
+| Script                | Description                        |
+| --------------------- | ---------------------------------- |
+| `bun run dev`         | Start development server           |
+| `bun run build`       | Build for production               |
+| `bun run serve`       | Preview production build           |
+| `bun run check`       | Run linting and formatting checks  |
+| `bun run fix`         | Auto-fix linting/formatting issues |
+| `bun run check-types` | TypeScript type checking           |
+| `bun run db:push`     | Push database schema               |
+| `bun run db:generate` | Generate database client           |
+| `bun run db:migrate`  | Run migrations                     |
+| `bun run db:studio`   | Open database studio               |
+| `bun run db:start`    | Start PostgreSQL container         |
+| `bun run db:stop`     | Stop PostgreSQL container          |
+| `bun run db:down`     | Remove PostgreSQL container        |
+| `bun test`            | Run test suite                     |
+
+## Environment Variables
+
+Required variables in `.env`:
+
+- `DATABASE_URL` - PostgreSQL connection string
+- `OKTA_*` - Okta SSO configuration
+- `SLACK_*` - Slack integration tokens
+- `JIRA_*` - Jira integration credentials
+- `GOOGLE_*` - Google Docs API credentials
+- `SENTRY_DSN` - Sentry error tracking (optional)
